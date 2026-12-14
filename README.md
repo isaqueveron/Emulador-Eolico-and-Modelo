@@ -60,23 +60,23 @@ Abaixo estão os resultados comparativos obtidos entre as medições da bancada 
 
 ### 1. Perfil do Vento e Seguimento de Torque da Bancada
 Apresenta o perfil de velocidade do vento aplicado ($1,5\text{ m/s}$ a $5,2\text{ m/s}$), o rastreamento entre o torque de referência e o torque medido pelo sensor na bancada, e o erro instantâneo de seguimento ($\text{Ref} - \text{Real}$).
-![Perfil do Vento e Seguimento de Torque](ensaios/ensaio_offline_NATURAL_1_vento_seguimento.pdf)
+![Perfil do Vento e Seguimento de Torque](ensaios/ensaio_offline_NATURAL_1_vento_seguimento.svg)
 
 ### 2. Comparação de Potência e Erro do Modelo
 Compara a potência mecânica/elétrica registrada pelo sensor físico frente à potência calculada pelo Gêmeo Digital, acompanhada do erro instantâneo do modelo ao longo dos $100\text{ s}$ de ensaio.
-![Comparação de Potência e Erro do Modelo](ensaios/ensaio_offline_NATURAL_2_potencia_modelo.pdf)
+![Comparação de Potência e Erro do Modelo](ensaios/ensaio_offline_NATURAL_2_potencia_modelo.svg)
 
 ### 3. Comparação de Torque e Erro do Modelo
 Exibe a aderência entre o torque medido no eixo pelo torquímetro (**Sensor**) e o torque estimado pelo **Gêmeo Digital**, junto à distribuição do erro residual do modelo em $\text{N}\cdot\text{m}$.
-![Comparação de Torque e Erro do Modelo](ensaios/ensaio_offline_NATURAL_3_torque_modelo.pdf)
+![Comparação de Torque e Erro do Modelo](ensaios/ensaio_offline_NATURAL_3_torque_modelo.svg)
 
 ### 4. Variáveis Elétricas e Coeficiente de Potência ($C_p$)
 Detalha a evolução da tensão no barramento (Capacitor vs. Força Eletromotriz induzida — FEM), a corrente de armadura ($\text{A}$) e a comparação do Coeficiente de Potência ($C_p$) entre o sistema **Real**, o **Gêmeo** e o limite teórico de **Betz**.
-![Variáveis Elétricas e Coeficiente de Potência](ensaios/ensaio_offline_NATURAL_4_eletrica_cp.pdf)
+![Variáveis Elétricas e Coeficiente de Potência](ensaios/ensaio_offline_NATURAL_4_eletrica_cp.svg)
 
 ### 5. Rotação do Eixo (RPM) e Erro do Modelo
 Compara a velocidade de rotação medida (**Sensor**), a estimada pelo **Gêmeo Digital** e a curva de rotação **Ideal** de operação, além do erro dinâmico de rotação em $\text{RPM}$.
-![Rotação do Eixo e Erro do Modelo](ensaios/ensaio_offline_NATURAL_5_rpm_modelo.pdf)
+![Rotação do Eixo e Erro do Modelo](ensaios/ensaio_offline_NATURAL_5_rpm_modelo.svg)
 
 ---
 
