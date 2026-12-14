@@ -12,25 +12,25 @@ Utilizando o conceito de **Hardware-in-the-Loop (HIL)**, o sistema acopla em tem
 O núcleo do projeto foi construído utilizando Python estruturado, priorizando o processamento de sinais de forma determinística e controle de tempo real.
 
 ### Bibliotecas e Tecnologias Principais:
-* **NumPy**: Utilizado para computação vetorial de alto desempenho, manipulação das matrizes de amostragem de dados e cálculos algébricos das equações diferenciais da turbina.
-* **Matplotlib (pyplot)**: Ferramenta responsável pela renderização dos gráficos dinâmicos de pós-processamento, permitindo a análise visual das curvas cinemáticas, latências e torques.
+* **NumPy**: Utilizado para computação vetorial de alto desempenho, manipulação das matrizes de amostragem de dados (`.npy`) e cálculos algébricos das equações diferenciais da turbina.
+* **Matplotlib (pyplot)**: Ferramenta responsável pela renderização dos gráficos dinâmicos de pós-processamento, permitindo a análise visual das curvas cinemáticas, torques, balanço energético e eficiência.
 * **Módulo Time**: Utilizado para cronometragem precisa (`time.perf_counter()`), regulação das taxas de amostragem e cálculo de latências do sistema.
 
 ### Arquitetura de Módulos Desenvolvidos:
 * `modelo_aerogerador.py`: Contém a classe `TurbinaVirtual`, que implementa as equações dinâmicas de aerodinâmica, inércia equivalente acoplada, perdas rotacionais por atrito, dinâmica indutiva da armadura do gerador e comportamento dinâmico do capacitor do barramento CC.
 * `parametros.py`: Centraliza os parâmetros físicos e elétricos identificados previamente na bancada de testes por meio de ensaios específicos ou ajustes de modelo.
-* `pid_module.py`: Implementa uma classe responsavel pelo modulo que orquestra os controladores Proporcionais-Integratovos-Derivativos (PID) no sistema.
+* `pid_module.py`: Implementa uma classe responsável pelo módulo que orquestra os controladores Proporcionais-Integrais-Derivativos (PID) no sistema.
 * `driver_inversor_cfw11.py` & `driver_torquimetro.py`: Drivers desenvolvidos em nível de aplicação para prover comunicação serial robusta com o inversor industrial WEG e o hardware do torquímetro.
 * `init_serial_devices.py`: Script auxiliar automatizado para escaneamento, filtragem e seleção dinâmica das portas COM/TTY associadas à instrumentação da bancada.
 
 ---
 
-## Configuração do Hardware (Apenas para o ensaio HIL completo):
-    Garanta que o inversor de frequência WEG CFW11 e o torquímetro eletrônico estão energizados e conectados aos barramentos seriais (USB/RS485) do computador de controle antes de inicializar o script HIL.
+## 🔌 Configuração do Hardware (Apenas para o ensaio HIL completo)
+> Garanta que o inversor de frequência **WEG CFW11** e o **torquímetro eletrônico** estejam energizados e conectados aos barramentos seriais (USB/RS485) do computador de controle antes de inicializar o script HIL.
 
 ---
 
-### Detalhamento dos Scripts
+## 📂 Detalhamento dos Scripts
 
 ### 1. `main_emulador_&_gemeo.py`
 * **O que faz:** É o script mestre do sistema Hardware-in-the-Loop. Ele realiza a ponte em tempo real entre o modelo virtual e a bancada física. O script inicializa as conexões com o inversor e o torquímetro, injeta o perfil de velocidade de vento selecionado, lê o torque real medido pelo hardware, atualiza os estados da `TurbinaVirtual` e envia instantaneamente a nova referência de velocidade angular para o inversor de frequência industrial. Adicionalmente, computa estatísticas detalhadas sobre a latência de comunicação da bancada.
@@ -40,7 +40,7 @@ O núcleo do projeto foi construído utilizando Python estruturado, priorizando 
     ```
 
 ### 2. `main_gemeo_pid.py`
-* **O que faz:** Script voltado para simulação numérica em malha fechada pura (Pure Software Simulation). Ele instancia o gêmeo digital (`TurbinaVirtual`) e aplica o controlador PID configurado em `pid_module.py` para simular as transições dinâmicas de vento e respostas de potência. É essencial para testar novas estratégias de controle.
+* **O que faz:** Script voltado para simulação numérica em malha fechada pura (*Pure Software Simulation*). Ele instancia o gêmeo digital (`TurbinaVirtual`) e aplica o controlador PID configurado em `pid_module.py` para simular as transições dinâmicas de vento, controle de passo (*pitch*) e respostas de potência, exportando as séries temporais em arquivos `.npy`. É essencial para testar novas estratégias de controle antes da validação em bancada.
 * **Comando para executar:**
     ```bash
     python main_gemeo_pid.py
@@ -56,25 +56,50 @@ O núcleo do projeto foi construído utilizando Python estruturado, priorizando 
 
 ## 📊 Resultados e Visualizações
 
-Os ensaios realizados sob a imposição do perfil de vento dinâmico denominado **NATURAL** geraram o seguinte conjunto de dados gráficos de alta fidelidade:
+Os resultados experimentais e numéricos estão divididos entre a validação integrada em bancada física (**HIL vs. Gêmeo Digital**) e a análise detalhada da **Simulação Digital em Malha Fechada (PID)**.
 
-### 📈 Resposta Cinemática do Sistema
-Este gráfico ilustra a aderência temporal precisa entre a velocidade do eixo do gerador no Gêmeo Digital e a velocidade angular real desenvolvida e monitorada pelo hardware físico da bancada em malha fechada.
-![Cinemática do Ensaio Integrado](ensaio_integrado_NATURAL_cinematica.svg)
+### 1. Validação Integrada: Bancada Física (HIL) vs. Gêmeo Digital
 
-### ⚙️ Dinâmica e Equilíbrio de Torques
-Demonstração das curvas temporais do torque gerado no modelo dinamico frente ao torque eletromagnético e às perdas por fricção registradas nos sensores mecânicos durante a emulação ativa.
-![Comportamento do Torque](ensaio_integrado_NATURAL_torque.svg)
+#### 📈 Comparação de Velocidade Angular do Gerador (HIL vs. Gêmeo Digital)
+Ilustra a aderência temporal precisa entre a velocidade angular do eixo do gerador no Gêmeo Digital (`TWIN`) e a velocidade angular real desenvolvida e monitorada pelo motor/gerador na bancada física (`HW`) em malha fechada.
+![Comparação de Velocidade Angular do Gerador (HIL vs Gêmeo Digital)](comparacao_velocidade_angular_hil.png)
 
-### 🎛️ Sinais de Controle e Seguimento de Referencia
-![Controle de Torque](ensaio_integrado_NATURAL_controle_torque.svg)
+#### ⚙️ Comparação de Torques no Eixo (HIL vs. Gêmeo Digital)
+Demonstração das curvas temporais do torque de referência calculado pelo Gêmeo Digital frente ao torque real medido pelo torquímetro na bancada durante a emulação ativa.
+![Comparação de Torques no Eixo (HIL vs Gêmeo Digital)](comparacao_torques_eixo_hil.png)
 
-### ⏱️ Análise do Perfil de Latência
-Mapeamento estatístico do tempo gasto (em milissegundos) no ciclo completo de varredura (leitura de sensores seriais + processamento matemático do modelo + escrita de comandos no inversor). Essencial para comprovar o determinismo e viabilidade de tempo real do sistema HIL.
-![Latência de Comunicação](ensaio_integrado_NATURAL_latencia.svg)
+---
+
+### 2. Simulação Digital em Malha Fechada (Gêmeo Digital + Controle PID)
+
+#### 🌬️ Perfil do Vento e Controle de Passo (*Pitch*)
+Apresenta o perfil estocástico de velocidade do vento aplicado à entrada do sistema e a atuação correspondente do controlador PID sobre o ângulo de passo das pás ($\beta$, em graus) para regulação de potência e velocidade.
+![Perfil do Vento e Controle de Passo](perfil_vento_controle_passo.png)
+
+#### 🔄 Resposta Cinemática e Força Eletromotriz
+Compara a velocidade angular do gerador frente à velocidade ideal de operação e exibe a resposta da Força Eletromotriz (FEM) induzida filtrada ao longo da simulação.
+![Resposta Cinemática](resposta_cinematica_digital.png)
+
+#### 🔧 Dinâmica de Torques
+Detalha o equilíbrio mecânico do sistema: o torque no eixo de alta velocidade comparado ao torque eletromagnético do gerador, bem como o torque aerodinâmico frente às parcelas de perdas por atrito (gerador e pás) e torque de aceleração/inércia.
+![Dinâmica de Torques](dinamica_torques_digital.png)
+
+#### ⚡ Sinais Elétricos e Potência
+Apresenta a evolução temporal da corrente de armadura (A), a tensão no barramento CC (V) — evidenciando os chaveamentos de carga do MPPT no limiar de 90V — e o comparativo entre a potência absorvida do vento, a potência no eixo e a potência elétrica gerada (W).
+![Sinais Elétricos e Potência](sinais_eletricos_potencia_digital.png)
+
+#### 🔋 Análise Energética (Potências e Conservação)
+Verifica a consistência física do modelo matemático por meio da decomposição das potências úteis, inercial e de perdas (efeito Joule e atritos mecânicos), comprovando que o erro de fechamento do balanço energético permanece na ordem de $10^{-12}\text{ W}$ (precisão de ponto flutuante).
+![Análise Energética (Potências e Conservação)](analise_energetica_digital.png)
+
+#### 🎯 Análise de Eficiência ($C_p$)
+Exibe o comportamento dinâmico do Coeficiente de Potência ($C_p$) da turbina ao longo do ensaio, refletindo a eficiência de conversão aerodinâmica sob variação de vento e atuação do controle de passo.
+![Análise de Eficiência](analise_eficiencia_cp_digital.png)
+
+---
 
 ### 📄 Histórico Operacional e Transições
-Conforme observado nos registros do sistema, o sistema detecta e reage com a eventos do modelo responsavel por gerar a referencia de torque que dita o controle do motor responsavel por emular o vento, e os tambem os eventos do Gemeo-Digital que se aproximam com uma precisao razoavel dos eventos reais da bancada, como por exemplo o tempo em que o inversor liga.
+Conforme observado nos registros do sistema, o controlador detecta e reage aos eventos do modelo responsável por gerar a referência de torque do motor emulador de vento, e os eventos do Gêmeo Digital se aproximam com elevada precisão dos eventos reais da bancada (como o instante de acionamento do inversor/MPPT):
 
 ```text
 =======================================================
