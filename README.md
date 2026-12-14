@@ -62,11 +62,11 @@ Os resultados experimentais e numéricos estão divididos entre a validação in
 
 #### 📈 Comparação de Velocidade Angular do Gerador (HIL vs. Gêmeo Digital)
 Ilustra a aderência temporal precisa entre a velocidade angular do eixo do gerador no Gêmeo Digital (`TWIN`) e a velocidade angular real desenvolvida e monitorada pelo motor/gerador na bancada física (`HW`) em malha fechada.
-![Comparação de Velocidade Angular do Gerador (HIL vs Gêmeo Digital)](comparacao_velocidade_angular_hil.png)
+![Comparação de Velocidade Angular do Gerador (HIL vs Gêmeo Digital)](imagens/comparacao_velocidade_angular_hil.png)
 
 #### ⚙️ Comparação de Torques no Eixo (HIL vs. Gêmeo Digital)
 Demonstração das curvas temporais do torque de referência calculado pelo Gêmeo Digital frente ao torque real medido pelo torquímetro na bancada durante a emulação ativa.
-![Comparação de Torques no Eixo (HIL vs Gêmeo Digital)](comparacao_torques_eixo_hil.png)
+![Comparação de Torques no Eixo (HIL vs Gêmeo Digital)](imagens/comparacao_torques_eixo_hil.png)
 
 ---
 
@@ -74,27 +74,27 @@ Demonstração das curvas temporais do torque de referência calculado pelo Gêm
 
 #### 🌬️ Perfil do Vento e Controle de Passo (*Pitch*)
 Apresenta o perfil estocástico de velocidade do vento aplicado à entrada do sistema e a atuação correspondente do controlador PID sobre o ângulo de passo das pás ($\beta$, em graus) para regulação de potência e velocidade.
-![Perfil do Vento e Controle de Passo](perfil_vento_controle_passo.png)
+![Perfil do Vento e Controle de Passo](imagens/perfil_vento_controle_passo.png)
 
 #### 🔄 Resposta Cinemática e Força Eletromotriz
 Compara a velocidade angular do gerador frente à velocidade ideal de operação e exibe a resposta da Força Eletromotriz (FEM) induzida filtrada ao longo da simulação.
-![Resposta Cinemática](resposta_cinematica_digital.png)
+![Resposta Cinemática](imagens/resposta_cinematica_digital.png)
 
 #### 🔧 Dinâmica de Torques
 Detalha o equilíbrio mecânico do sistema: o torque no eixo de alta velocidade comparado ao torque eletromagnético do gerador, bem como o torque aerodinâmico frente às parcelas de perdas por atrito (gerador e pás) e torque de aceleração/inércia.
-![Dinâmica de Torques](dinamica_torques_digital.png)
+![Dinâmica de Torques](imagens/dinamica_torques_digital.png)
 
 #### ⚡ Sinais Elétricos e Potência
 Apresenta a evolução temporal da corrente de armadura (A), a tensão no barramento CC (V) — evidenciando os chaveamentos de carga do MPPT no limiar de 90V — e o comparativo entre a potência absorvida do vento, a potência no eixo e a potência elétrica gerada (W).
-![Sinais Elétricos e Potência](sinais_eletricos_potencia_digital.png)
+![Sinais Elétricos e Potência](imagens/sinais_eletricos_potencia_digital.png)
 
 #### 🔋 Análise Energética (Potências e Conservação)
 Verifica a consistência física do modelo matemático por meio da decomposição das potências úteis, inercial e de perdas (efeito Joule e atritos mecânicos), comprovando que o erro de fechamento do balanço energético permanece na ordem de $10^{-12}\text{ W}$ (precisão de ponto flutuante).
-![Análise Energética (Potências e Conservação)](analise_energetica_digital.png)
+![Análise Energética (Potências e Conservação)](imagens/analise_energetica_digital.png)
 
 #### 🎯 Análise de Eficiência ($C_p$)
 Exibe o comportamento dinâmico do Coeficiente de Potência ($C_p$) da turbina ao longo do ensaio, refletindo a eficiência de conversão aerodinâmica sob variação de vento e atuação do controle de passo.
-![Análise de Eficiência](analise_eficiencia_cp_digital.png)
+![Análise de Eficiência](imagens/analise_eficiencia_cp_digital.png)
 
 ---
 
